@@ -6,7 +6,7 @@ from django.conf import settings
 from unittest.mock import patch
 from django.test import RequestFactory
 
-settings.configure(MONCASH_CLIENT_ID="fixture", MONCASH_SECRET_KEY="fixture")
+settings.configure(ROOT_URLCONF="donate.urls", MONCASH_CLIENT_ID="fixture", MONCASH_SECRET_KEY="fixture")
 django.setup()
 
 from donate.views import donate
