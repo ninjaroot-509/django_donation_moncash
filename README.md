@@ -50,3 +50,14 @@ python manage.py runserver
 🎉 Happy coding with MonCash + Django!
 
 ---
+
+## Regression checks
+
+The donation view expects a positive integer amount. Invalid submissions return HTTP 400 before any provider call. Tests patch the payment client and do not use actual credentials.
+
+In a clean Python 3.12 environment:
+
+```sh
+python -m pip install 'Django>=5.2,<5.3' moncashify
+python -m unittest discover -s checks -v
+```
